@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPA DESIGNER | Highway Design, Web Design, Graphic Design & IT Support</title>
+<meta name="description" content="EPA DESIGNER offers highway and road design, web design, graphic design and IT support services in Rwanda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a;
+  --navy-2:#12305a;
+  --accent:#f5a623;
+  --accent-2:#ffbf4d;
+  --bg:#f6f8fb;
+  --text:#1c2a3d;
+  --muted:#5d6b7e;
+  --white:#fff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(11,31,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.65}
+h1,h2,h3,h4,.logo{font-family:'Poppins',sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.container{width:min(1140px,92%);margin-inline:auto}
+section{padding:88px 0}
+
+/* Header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(11,31,58,.96);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-weight:800;font-size:1.35rem;color:var(--white);letter-spacing:.5px}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{color:#d8e1ef;font-weight:500;font-size:.95rem;transition:color .2s}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-block;padding:13px 28px;border-radius:50px;font-weight:600;font-family:'Poppins',sans-serif;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:2px solid transparent}
+.btn-primary{background:var(--accent);color:var(--navy)}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,166,35,.4)}
+.btn-outline{border-color:rgba(255,255,255,.5);color:var(--white)}
+.btn-outline:hover{background:var(--white);color:var(--navy)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;color:var(--white);padding-top:100px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.12;
+  background-image:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.5) 58px 60px);
+  mask-image:linear-gradient(to top,#000,transparent 70%)}
+.road{position:absolute;bottom:0;left:0;right:0;height:90px;background:#091729}
+.road::after{content:"";position:absolute;top:50%;left:0;right:0;height:4px;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 50px,transparent 50px 100px);animation:slide 3s linear infinite}
+@keyframes slide{to{background-position:-100px 0}}
+.hero-inner{position:relative;max-width:720px;padding-bottom:80px}
+.tag{display:inline-block;background:rgba(245,166,35,.15);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.85rem;font-weight:600;margin-bottom:22px;letter-spacing:.5px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:800;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.1rem;color:#c9d6e8;margin-bottom:34px;max-width:580px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Section headings */
+.heading{text-align:center;max-width:620px;margin:0 auto 52px}
+.heading small{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+.heading h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:10px 0 14px;color:var(--navy)}
+.heading p{color:var(--muted)}
+
+/* Services */
+#services{background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.card{background:var(--white);padding:36px 28px;border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;border-top:4px solid transparent}
+.card:hover{transform:translateY(-8px);border-top-color:var(--accent);box-shadow:0 18px 40px rgba(11,31,58,.16)}
+.icon{width:64px;height:64px;border-radius:16px;background:var(--navy);display:grid;place-items:center;margin-bottom:22px}
+.icon svg{width:32px;height:32px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.2rem;color:var(--navy);margin-bottom:10px}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.card ul{list-style:none;font-size:.9rem;color:var(--text)}
+.card li{padding-left:22px;position:relative;margin-bottom:6px}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about h2{font-size:clamp(1.8rem,4vw,2.4rem);color:var(--navy);margin-bottom:18px}
+.about p{color:var(--muted);margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat{background:var(--navy);color:var(--white);padding:30px 20px;border-radius:var(--radius);text-align:center}
+.stat b{display:block;font-family:'Poppins',sans-serif;font-size:2.2rem;color:var(--accent)}
+.stat span{font-size:.9rem;color:#c9d6e8}
+
+/* Why */
+#why{background:var(--navy);color:var(--white)}
+#why .heading h2{color:var(--white)}
+#why .heading p{color:#c9d6e8}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.why{padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(255,255,255,.04)}
+.why h4{color:var(--accent);margin-bottom:8px;font-size:1.05rem}
+.why p{color:#c9d6e8;font-size:.93rem}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.info-item{display:flex;gap:16px;align-items:center;background:var(--bg);padding:20px;border-radius:var(--radius);margin-bottom:16px;transition:transform .2s}
+.info-item:hover{transform:translateX(6px)}
+.info-item .icon{margin:0;width:52px;height:52px;flex-shrink:0}
+.info-item .icon svg{width:24px;height:24px}
+.info-item small{color:var(--muted);display:block;font-size:.8rem}
+.info-item strong{color:var(--navy);word-break:break-all}
+form{background:var(--bg);padding:34px;border-radius:var(--radius)}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--navy)}
+input,select,textarea{width:100%;padding:13px 16px;border:1.5px solid #d6dde8;border-radius:10px;font:inherit;margin-bottom:18px;background:var(--white);transition:border .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%;border:0}
+.note{margin-top:14px;font-size:.88rem;color:var(--muted);text-align:center}
+
+footer{background:#071526;color:#9fb0c8;text-align:center;padding:30px 0;font-size:.9rem}
+footer b{color:var(--accent)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+
+/* Mobile */
+@media(max-width:860px){
+  section{padding:64px 0}
+  .about,.contact{grid-template-columns:1fr}
+  .menu-btn{display:block}
+  nav{position:absolute;top:70px;left:0;right:0;background:var(--navy);max-height:0;overflow:hidden;transition:max-height .3s}
+  nav.open{max-height:360px}
+  nav ul{flex-direction:column;gap:0;padding:10px 4%}
+  nav li a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">EPA <span>DESIGNER</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <span class="tag">ENGINEERING • DESIGN • TECHNOLOGY</span>
+      <h1>We design the <em>roads</em>, the <em>websites</em> and the <em>brands</em> that move you forward.</h1>
+      <p>EPA DESIGNER delivers professional highway and road design, web design, graphic design and reliable IT support for individuals, businesses and institutions.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+  </div>
+  <div class="road"></div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="heading reveal">
+      <small>What We Do</small>
+      <h2>Our Services</h2>
+      <p>Four core services, one dependable partner.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 21 9 3M20 21 15 3M12 4v3M12 10.5v3M12 17v3"/></svg></div>
+        <h3>Highway &amp; Road Design</h3>
+        <p>Safe, durable and cost-effective road infrastructure designs.</p>
+        <ul><li>Geometric &amp; alignment design</li><li>Drainage &amp; pavement design</li><li>Survey &amp; drawings</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l-2 2 2 2M17 9l2 2-2 2M13 8l-2 6"/></svg></div>
+        <h3>Web Design</h3>
+        <p>Fast, modern, mobile-friendly websites that grow your business.</p>
+        <ul><li>Business &amp; portfolio sites</li><li>Responsive layouts</li><li>SEO-ready pages</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.5 7.5"/><circle cx="11" cy="11" r="2"/></svg></div>
+        <h3>Graphic Design</h3>
+        <p>Creative visuals that make your brand unforgettable.</p>
+        <ul><li>Logos &amp; brand identity</li><li>Posters, flyers &amp; banners</li><li>Business cards &amp; social media</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></div>
+        <h3>IT Support</h3>
+        <p>Dependable technical help to keep you running without downtime.</p>
+        <ul><li>Computer repair &amp; setup</li><li>Software &amp; network support</li><li>Troubleshooting &amp; maintenance</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about">
+    <div class="reveal">
+      <small style="color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.8rem">About Us</small>
+      <h2>Engineering precision meets digital creativity</h2>
+      <p>EPA DESIGNER combines technical expertise in highway engineering with modern digital skills. Whether you need a road designed to standard, a website that converts visitors, a logo that stands out, or an IT problem solved fast, we deliver quality work on time.</p>
+      <p>We listen first, plan carefully and communicate clearly, so every project meets your goals and your budget.</p>
+      <a href="#contact" class="btn btn-primary">Work With Us</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>4</b><span>Core Services</span></div>
+      <div class="stat"><b>100%</b><span>Client Focus</span></div>
+      <div class="stat"><b>24/7</b><span>Reachable by Phone</span></div>
+      <div class="stat"><b>Fast</b><span>Turnaround</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="heading reveal">
+      <small style="color:var(--accent)">Why Choose Us</small>
+      <h2>Built on quality and trust</h2>
+      <p>What you can expect when you work with EPA DESIGNER.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal"><h4>Professional Quality</h4><p>Work that follows recognised standards and best practices.</p></div>
+      <div class="why reveal"><h4>Affordable Pricing</h4><p>Fair, transparent prices with no hidden costs.</p></div>
+      <div class="why reveal"><h4>On-Time Delivery</h4><p>Clear timelines and projects finished when promised.</p></div>
+      <div class="why reveal"><h4>Ongoing Support</h4><p>We stay available after delivery to help you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="heading reveal">
+      <small>Get In Touch</small>
+      <h2>Contact Us</h2>
+      <p>Tell us about your project and we will reply as soon as possible.</p>
+    </div>
+    <div class="contact">
+      <div class="reveal">
+        <a class="info-item" href="tel:+250791814414">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><small>Phone</small><strong>+250 791 814 414</strong></div>
+        </a>
+        <a class="info-item" href="mailto:epanzayi03@gmail.com">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+          <div><small>Email</small><strong>epanzayi03@gmail.com</strong></div>
+        </a>
+        <a class="info-item" href="https://wa.me/250791814414" target="_blank" rel="noopener">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+          <div><small>WhatsApp</small><strong>Chat with us</strong></div>
+        </a>
+      </div>
+
+      <form id="form" class="reveal">
+        <label for="name">Full name</label>
+        <input id="name" required placeholder="Your name">
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com">
+        <label for="service">Service needed</label>
+        <select id="service">
+          <option>Highway and Road Design</option>
+          <option>Web Design</option>
+          <option>Graphic Design</option>
+          <option>IT Support</option>
+        </select>
+        <label for="msg">Message</label>
+        <textarea id="msg" required placeholder="Describe your project..."></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="note" id="note">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> <b>EPA DESIGNER</b>. All rights reserved. &nbsp;|&nbsp; +250 791 814 414 &nbsp;|&nbsp; epanzayi03@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile menu
+const nav = document.getElementById('nav');
+document.getElementById('menuBtn').onclick = () => nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a => a.onclick = () => nav.classList.remove('open'));
+
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+}), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Contact form -> opens email app
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const subject = encodeURIComponent('EPA DESIGNER enquiry: ' + v('service'));
+  const body = encodeURIComponent('Name: ' + v('name') + '\nEmail: ' + v('email') + '\n\n' + v('msg'));
+  const link = 'mailto:epanzayi03@gmail.com?subject=' + subject + '&body=' + body;
+  document.getElementById('note').textContent = 'Opening your email app… if nothing opens, email us at epanzayi03@gmail.com or call +250 791 814 414.';
+  window.location.href = link;
+});
+</script>
+</body>
+</html>
